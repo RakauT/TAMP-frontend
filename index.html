@@ -4,129 +4,13 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>TAMP MVP - Freight Marketplace</title>
+    <title>TAMP</title>
     <link rel="stylesheet" href="style.css" />
 </head>
 
 <body>
-    <div id="app">
-        <!-- ===== NEW HEADER: Brand Centered, Login/Nav Below ===== -->
-        <header class="app-header">
-            <div class="brand-row">
-                <div class="nav-brand">🚛 TAMP MVP</div>
-            </div>
-            <div class="control-row" id="navControls">
-                <!-- Rendered by JavaScript: Either Login buttons OR Nav links -->
-            </div>
-        </header>
-
-        <!-- ===== VIEW: DASHBOARD (Default) ===== -->
-        <section id="view-dashboard" class="view active">
-            <h2 id="dashboardTitle">Dashboard</h2>
-            <div id="dashboardContent"></div>
-        </section>
-
-        <!-- ===== VIEW: POST LOAD ===== -->
-        <section id="view-postLoad" class="view">
-            <h2>📦 Post New Cargo Load</h2>
-            <form id="loadForm">
-                <div class="form-group">
-                    <label>Origin</label>
-                    <input type="text" id="loadOrigin" required placeholder="e.g. Johannesburg" />
-                </div>
-                <div class="form-group">
-                    <label>Destination</label>
-                    <input type="text" id="loadDest" required placeholder="e.g. Cape Town" />
-                </div>
-                <div class="form-group">
-                    <label>Cargo Type</label>
-                    <input type="text" id="loadCargo" required placeholder="e.g. Perishable, Machinery" />
-                </div>
-                <div class="form-group">
-                    <label>Weight (tons)</label>
-                    <input type="number" id="loadWeight" required min="0.1" step="0.1" />
-                </div>
-                <div class="form-group">
-                    <label>Pickup Window</label>
-                    <input type="date" id="loadDate" required />
-                </div>
-                <button type="submit" class="btn btn-primary">Post Load</button>
-            </form>
-            <div id="loadPostResult" style="margin-top: 16px"></div>
-        </section>
-
-        <!-- ===== VIEW: POST TRUCK ===== -->
-        <section id="view-postTruck" class="view">
-            <h2>🚛 Register Available Truck</h2>
-            <form id="truckForm">
-                <div class="form-group">
-                    <label>Vehicle Type</label>
-                    <input type="text" id="truckType" required placeholder="e.g. Flatbed, Reefer" />
-                </div>
-                <div class="form-group">
-                    <label>Capacity (tons)</label>
-                    <input type="number" id="truckCapacity" required min="0.1" step="0.1" />
-                </div>
-                <div class="form-group">
-                    <label>Current Location</label>
-                    <input type="text" id="truckLocation" required placeholder="e.g. Durban" />
-                </div>
-                <div class="form-group">
-                    <label>Availability Date</label>
-                    <input type="date" id="truckDate" required />
-                </div>
-                <button type="submit" class="btn btn-primary">Register Truck</button>
-            </form>
-            <div id="truckPostResult" style="margin-top: 16px"></div>
-        </section>
-
-        <!-- ===== VIEW: MATCHES ===== -->
-        <section id="view-matches" class="view">
-            <h2>🔍 Available Matches</h2>
-            <div id="matchesContainer"></div>
-        </section>
-
-        <!-- ===== VIEW: TRACKING ===== -->
-        <section id="view-tracking" class="view">
-            <h2>📍 Trip Tracking</h2>
-            <div id="trackingContainer"></div>
-        </section>
-
-        <!-- ===== VIEW: ADMIN ===== -->
-        <section id="view-admin" class="view">
-            <h2>⚙️ Admin Console</h2>
-            <div id="adminContainer"></div>
-        </section>
-
-        <!-- ===== RECEIPT MODAL ===== -->
-        <div id="receiptModal" style="
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.5);
-            backdrop-filter: blur(4px);
-            justify-content: center;
-            align-items: center;
-            z-index: 999;
-          ">
-            <div style="
-                background: white;
-                max-width: 500px;
-                padding: 32px;
-                border-radius: 24px;
-                margin: 20px;
-                box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-              ">
-                <h2 style="color: #16a34a">✅ Match Confirmed!</h2>
-                <div id="receiptContent" style="margin: 20px 0; font-size: 1.1rem"></div>
-                <button onclick="closeReceipt()" class="btn btn-primary">Close</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Load scripts in correct order -->
-    <script src="data.js"></script>
-    <script src="app.js"></script>
+    <div id="app"></div>
+    <script type="module" src="main.js"></script>
 </body>
 
 </html>
