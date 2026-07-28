@@ -1,0 +1,33 @@
+export function renderDashboard(state) {
+  const user = state.currentUser;
+  const myLoads = state.loads.filter(() => user.role === "freight_owner");
+  const myTrucks = state.trucks.filter(() => user.role === "transporter");
+  const pendingMatches = state.matches.filter((m) => m.status === "pending");
+  const recentActivity = state.auditLog.slice(-5).reverse();
+
+  return `
+    <div class="screen">
+      <h1>Welcome, ${user.name}</h1>
+      <p>Role: ${user.role.replace("_", " ")}</p>
+
+      <div class="cards">
+        ${user.role === "freight_owner" ? `<div class="card">Loads posted: ${myLoads.length}</div>` : ""}
+        ${user.role === "transporter" ? `<div class="card">Trucks posted: ${myTrucks.length}</div>` : ""}
+        <div class="card">Pending matches: ${pendingMatches.length}</div>
+      </div>
+
+      <div class="actions">
+        ${user.role === "freight_owner" ? `<a href="#post-load"><button>+ Post a Load</button></a>` : ""}
+        ${user.role === "transporter" ? `<a href="#post-truck"><button>+ Post a Truck</button></a>` : ""}
+        <a href="#matches"><button>View Matches</button></a>
+        ${user.role === "admin" ? `<a href="#admin"><button>Admin Console</button></a>` : ""}
+      </div>
+
+      <h3>Recent Activity</h3>
+      ${recentActivity.length === 0
+        ? `<p class="empty-state">No activity yet — post a load or truck to get started.</p>`
+        : `<ul>${recentActivity.map((a) => `<li>${a.action} — ${a.entity} — ${new Date(a.timestamp).toLocaleString()}</li>`).join("")}</ul>`
+      }
+    </div>
+  `;
+}
