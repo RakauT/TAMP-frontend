@@ -11,14 +11,19 @@ export function renderPostLoad() {
             <option value="general">General</option>
             <option value="refrigerated">Refrigerated</option>
             <option value="bulk">Bulk</option>
+            <option value="tanker">Tanker</option>
+            <option value="flatBed">Flatbed</option>
+            <option value="dumptruck">Dump Truck</option>
           </select>
         </label>
         <label>Weight (kg) *<input id="weight" type="number" /></label>
-        <label>Volume (m3)<input id="volume" type="number" /></label>
         <label>Pickup start *<input id="pickupStart" type="date" /></label>
         <label>Pickup end *<input id="pickupEnd" type="date" /></label>
         <button type="submit">Save Load</button>
       </form>
+      <div class="home-link">
+       <a href="#dashboard"><button>← Back to Home</button></a>
+     </div>
     </div>
   `;
 }

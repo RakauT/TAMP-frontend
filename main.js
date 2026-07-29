@@ -148,7 +148,6 @@ function attachPageListeners(route) {
       const destination = document.getElementById("destination").value;
       const cargoType = document.getElementById("cargoType").value;
       const weight = document.getElementById("weight").value;
-      const volume = document.getElementById("volume").value;
       const pickupStart = document.getElementById("pickupStart").value;
       const pickupEnd = document.getElementById("pickupEnd").value;
 
@@ -158,7 +157,7 @@ function attachPageListeners(route) {
       }
       postLoad({
         ownerId: "u1", origin, destination, cargoType,
-        weight: Number(weight), volume: Number(volume) || 0,
+        weight: Number(weight),
         pickupWindow: { start: pickupStart, end: pickupEnd },
       });
     });

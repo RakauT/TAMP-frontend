@@ -11,7 +11,9 @@ export function renderReceipt(state, matchId) {
         <p><strong>Decision:</strong> ${receipt.decision}</p>
         <p><strong>Timestamp:</strong> ${new Date(receipt.timestamp).toLocaleString()}</p>
       </div>
-      <a href="#tracking/${matchId}"><button>Go to Tracking</button></a>
+      <a href="#tracking/${matchId}"><button>Go to Tracking</button></a><div class="home-link">
+       <a href="#dashboard"><button>← Back to Home</button></a>
+     </div>
     </div>
   `;
 }

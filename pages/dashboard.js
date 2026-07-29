@@ -28,6 +28,9 @@ export function renderDashboard(state) {
         ? `<p class="empty-state">No activity yet — post a load or truck to get started.</p>`
         : `<ul>${recentActivity.map((a) => `<li>${a.action} — ${a.entity} — ${new Date(a.timestamp).toLocaleString()}</li>`).join("")}</ul>`
       }
+      <div class="home-link">
+  <a href="#dashboard"><button>← Back to Home</button></a>
+</div>
     </div>
   `;
 }

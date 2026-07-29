@@ -9,6 +9,9 @@ export function renderRating(matchId) {
         <label>Comment (optional)<textarea id="comment"></textarea></label>
         <button type="submit">Submit Rating</button>
       </form>
+      <div class="home-link">
+       <a href="#dashboard"><button>← Back to Home</button></a>
+     </div>
     </div>
   `;
 }

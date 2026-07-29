@@ -22,5 +22,7 @@ export function renderMatches(state) {
     `;
   }).join("");
 
-  return `<div class="screen"><h1>Matches</h1>${cards}</div>`;
+  return `<div class="screen"><h1>Matches</h1>${cards}
+  </div>`;
+  
 }

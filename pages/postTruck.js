@@ -9,6 +9,9 @@ export function renderPostTruck() {
             <option value="general">General</option>
             <option value="refrigerated">Refrigerated</option>
             <option value="bulk">Bulk</option>
+            <option value="tanker">Tanker</option>
+            <option value="flatBed">Flatbed</option>
+            <option value="dumptruck">Dump Truck</option>
           </select>
         </label>
         <label>Capacity (kg) *<input id="capacity" type="number" /></label>
@@ -17,6 +20,9 @@ export function renderPostTruck() {
         <label>Availability end *<input id="availEnd" type="date" /></label>
         <button type="submit">Save Truck</button>
       </form>
+      <div class="home-link">
+       <a href="#dashboard"><button>← Back to Home</button></a>
+     </div>
     </div>
   `;
 }

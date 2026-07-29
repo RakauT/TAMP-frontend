@@ -2,6 +2,10 @@
     box-sizing: border-box;
 }
 
+.home-link {
+    margin-top: 2rem;
+    text-align: center;
+}
 body {
     font-family: system-ui, sans-serif;
     margin: 0;
@@ -164,9 +168,63 @@ a {
         flex-direction: column;
     }
 
-    .role-buttons {
-        display: flex;
-        flex-direction: column;
-        gap: 0.5rem;
-    }
+  
+}
+.role-select-screen {
+    text-align: center;
+}
+
+.hero {
+    margin: 1.5rem 0 2rem;
+}
+
+.hero-text {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #333;
+    max-width: 500px;
+    margin: 0 auto 1.5rem;
+}
+
+.how-it-works {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+}
+
+.step {
+    flex: 1;
+    min-width: 100px;
+    max-width: 130px;
+}
+
+.step-icon {
+    font-size: 1.8rem;
+    display: block;
+    margin-bottom: 0.4rem;
+}
+
+.step p {
+    font-size: 0.85rem;
+    line-height: 1.3;
+    margin: 0;
+}
+
+.cta-label {
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+}
+
+.role-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    max-width: 320px;
+    margin: 0 auto;
+}
+
+.role-buttons button {
+    font-size: 1rem;
+    padding: 0.75rem;
 }

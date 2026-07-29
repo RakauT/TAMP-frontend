@@ -31,6 +31,9 @@ export function renderAdmin(state) {
         : `<table><thead><tr><th>Action</th><th>Entity</th><th>Timestamp</th></tr></thead>
            <tbody>${state.auditLog.slice().reverse().map((a) => `<tr><td>${a.action}</td><td>${a.entity}</td><td>${new Date(a.timestamp).toLocaleString()}</td></tr>`).join("")}</tbody></table>`
       }
+      <div class="home-link">
+       <a href="#dashboard"><button>← Back to Home</button></a>
+     </div>
     </div>
   `;
 }
