@@ -2,6 +2,7 @@
 //utils.js implements evaluateMatch() with explicit checks for capacity, cargo type, location match (case‑insensitive), and time‑window overlap. It generates a score and a list of reasons.
 
 export function renderMatches(state) {
+  
   const homeLink = `
     <div class="home-link">
       <a href="#dashboard"><button>← Back to Home</button></a>

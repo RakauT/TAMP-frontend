@@ -14,7 +14,6 @@ import { renderTracking } from "./pages/tracking.js";
 import { renderRating } from "./pages/rating.js";
 import { renderAdmin } from "./pages/admin.js";
 
-// STATE: single source of truth for the whole app
 export const state = {
   currentUser: null,
   users: initialUsers,
@@ -34,8 +33,6 @@ export function logAction(action, entity, metadata = {}) {
     metadata,
   });
 }
-
-// --- ACTIONS: the only functions allowed to change state ---
 
 export function selectRole(user) {
   state.currentUser = user;
@@ -111,7 +108,6 @@ export function addRating(tripId, reviewedId, score, comment) {
   logAction("submit_rating", "rating", { tripId, score });
 }
 
-// --- ROUTER ---
 export function render() {
   const route = location.hash.replace("#", "") || "role-select";
   const app = document.getElementById("app");
@@ -135,10 +131,7 @@ export function render() {
   attachPageListeners(route);
 }
 
-// --- LISTENERS: wired up AFTER innerHTML exists ---
 function attachPageListeners(route) {
-  // Logout works on ANY page that includes a button with id="logoutBtn" —
-  // this runs first, before any route-specific checks below.
   const logoutBtn = document.getElementById("logoutBtn");
   if (logoutBtn) logoutBtn.addEventListener("click", logout);
 
@@ -245,6 +238,6 @@ function attachPageListeners(route) {
   }
 }
 
-// --- START THE APP ---
+
 window.addEventListener("hashchange", render);
 window.addEventListener("DOMContentLoaded", render);

@@ -1,4 +1,4 @@
-// Pure logic, it hols matching rules(to check compatibility between load and truck) FR-05
+// Pure logic, it holds matching rules(to check compatibility between load and truck) FR-05
 
 export function findMatches(load, trucks) {
   return trucks.map((truck) => evaluateMatch(load, truck)).filter((r) => r.eligible);

@@ -1,3 +1,6 @@
+//roleSelect.js provides a screen with three role buttons (Freight Owner, Transporter, Admin). Clicking a button sets 
+// state.currentUser via selectRole() and redirects to the dashboard.
+
 export function renderRoleSelect() {
   return `
     <div class="screen role-select-screen">
