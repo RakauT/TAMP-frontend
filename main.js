@@ -1,8 +1,8 @@
 import {
   initialUsers, initialLoads, initialTrucks,
   initialMatches, initialReceipts, initialRatings, initialAuditLog,
-} from "/data.js";
-import { findMatches } from "/utils.js";
+} from "./data.js";
+import { findMatches } from "./utils.js";
 
 import { renderRoleSelect } from "./pages/roleSelect.js";
 import { renderDashboard } from "./pages/dashboard.js";
@@ -14,7 +14,7 @@ import { renderTracking } from "./pages/tracking.js";
 import { renderRating } from "./pages/rating.js";
 import { renderAdmin } from "./pages/admin.js";
 
-//STATE: single source of truth, just like a React app's top-level state 
+// STATE: single source of truth for the whole app
 export const state = {
   currentUser: null,
   users: initialUsers,
@@ -41,6 +41,13 @@ export function selectRole(user) {
   state.currentUser = user;
   logAction("login", "user", { role: user.role });
   location.hash = "dashboard";
+}
+
+export function logout() {
+  logAction("logout", "user", { userId: state.currentUser?.id });
+  state.currentUser = null;
+  location.hash = "role-select";
+  render();
 }
 
 export function postLoad(loadData) {
@@ -93,7 +100,7 @@ export function decideMatch(matchId, decision) {
       timestamp: new Date().toISOString(),
     });
   }
-  render(); // redraw the matches list with updated status
+  render();
 }
 
 export function addRating(tripId, reviewedId, score, comment) {
@@ -104,7 +111,7 @@ export function addRating(tripId, reviewedId, score, comment) {
   logAction("submit_rating", "rating", { tripId, score });
 }
 
-// --- ROUTER: reads the URL hash, calls the matching render function ---
+// --- ROUTER ---
 export function render() {
   const route = location.hash.replace("#", "") || "role-select";
   const app = document.getElementById("app");
@@ -121,15 +128,20 @@ export function render() {
   else if (route === "matches") app.innerHTML = renderMatches(state);
   else if (route.startsWith("receipt/")) app.innerHTML = renderReceipt(state, route.split("/")[1]);
   else if (route.startsWith("tracking/")) app.innerHTML = renderTracking(state, route.split("/")[1]);
-  else if (route.startsWith("rating/")) app.innerHTML = renderRating(route.split("/")[1]);
+  else if (route.startsWith("rating/")) app.innerHTML = renderRating(state, route.split("/")[1]);
   else if (route === "admin") app.innerHTML = renderAdmin(state);
   else app.innerHTML = `<p>Page not found.</p>`;
 
   attachPageListeners(route);
 }
 
-// --- LISTENERS: wired up AFTER innerHTML exists (see concepts guide, section 6) ---
+// --- LISTENERS: wired up AFTER innerHTML exists ---
 function attachPageListeners(route) {
+  // Logout works on ANY page that includes a button with id="logoutBtn" —
+  // this runs first, before any route-specific checks below.
+  const logoutBtn = document.getElementById("logoutBtn");
+  if (logoutBtn) logoutBtn.addEventListener("click", logout);
+
   if (route === "role-select") {
     document.querySelectorAll("[data-role]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -221,8 +233,12 @@ function attachPageListeners(route) {
         e.preventDefault();
         if (score === 0) return;
         const matchId = route.split("/")[1];
+        const match = state.matches.find((m) => m.id === matchId);
+        const load = state.loads.find((l) => l.id === match.loadId);
+        const truck = state.trucks.find((t) => t.id === match.truckId);
+        const reviewedId = state.currentUser.role === "freight_owner" ? truck.transporterId : load.ownerId;
         const comment = document.getElementById("comment").value;
-        addRating(matchId, "u2", score, comment);
+        addRating(matchId, reviewedId, score, comment);
         location.hash = "dashboard";
       });
     }

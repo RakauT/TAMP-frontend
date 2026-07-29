@@ -1,3 +1,5 @@
+ //FR‑04: postTruck() action, dashboard shows truck count, matches show truck location and type.
+
 export function renderPostTruck() {
   return `
     <div class="screen">
@@ -20,9 +22,11 @@ export function renderPostTruck() {
         <label>Availability end *<input id="availEnd" type="date" /></label>
         <button type="submit">Save Truck</button>
       </form>
+
       <div class="home-link">
-       <a href="#dashboard"><button>← Back to Home</button></a>
-     </div>
+        <a href="#dashboard"><button>← Back to Home</button></a>
+        <button id="logoutBtn">Logout</button>
+      </div>
     </div>
   `;
 }

@@ -1,3 +1,7 @@
+//FR‑03: postLoad.js provides a form; submitting it calls postLoad() which pushes a new load to state.loads.
+//  The dashboard shows the count of loads posted, and the matches page displays load details (origin, destination) when
+//  matches are listed
+
 export function renderPostLoad() {
   return `
     <div class="screen">
@@ -21,9 +25,11 @@ export function renderPostLoad() {
         <label>Pickup end *<input id="pickupEnd" type="date" /></label>
         <button type="submit">Save Load</button>
       </form>
+
       <div class="home-link">
-       <a href="#dashboard"><button>← Back to Home</button></a>
-     </div>
+        <a href="#dashboard"><button>← Back to Home</button></a>
+        <button id="logoutBtn">Logout</button>
+      </div>
     </div>
   `;
 }

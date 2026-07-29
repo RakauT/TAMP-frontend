@@ -1,28 +1,3 @@
-/* export function renderRoleSelect() {
-  return `
-    <div class="screen">
-      <h1>🚛 TAMP </h1>
-      <hr/>
-      <p class="app-subtitle">Truck Asset Matchmaking Platform</p>
-      </div>
-
-      <div class="hero">
-        <p class="hero-text">
-          Empty trucks cost everyone money. TAMP connects
-          <strong>Freight Owners</strong> with cargo to move and
-          <strong>Transporters</strong> with space to fill — matching loads to
-          trucks automatically, cutting empty return trips, and getting cargo
-          moving faster.
-        </p>
-      <p>Select a role to continue:</p>
-      <div class="role-buttons">
-        <button data-role="freight_owner">Continue as Freight Owner</button>
-        <button data-role="transporter">Continue as Transporter</button>
-        <button data-role="admin">Continue as Admin</button>
-      </div>
-    </div>
-  `;
-}*/
 export function renderRoleSelect() {
   return `
     <div class="screen role-select-screen">

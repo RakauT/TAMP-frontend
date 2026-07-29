@@ -1,8 +1,19 @@
+// FR‑08: tracking.js displays a progress bar with four stages (Pending → Picked Up → In Transit → Delivered). 
+// The user can click “Advance” to move through stages. Mock coordinates are shown
+
+
 const STAGES = ["Pending", "Picked Up", "In Transit", "Delivered"];
 
 export function renderTracking(state, matchId) {
+  const homeLink = `
+    <div class="home-link">
+      <a href="#dashboard"><button>← Back to Home</button></a>
+      <button id="logoutBtn">Logout</button>
+    </div>
+  `;
+
   const match = state.matches.find((m) => m.id === matchId);
-  if (!match) return `<div class="screen"><p>Match not found.</p></div>`;
+  if (!match) return `<div class="screen"><p>Match not found.</p>${homeLink}</div>`;
 
   const stageIndex = window.trackingStage ?? 0;
 
@@ -17,6 +28,7 @@ export function renderTracking(state, matchId) {
         ? `<button id="advanceStage">Advance to "${STAGES[stageIndex + 1]}"</button>`
         : `<a href="#rating/${matchId}"><button>Trip Complete — Leave a Rating</button></a>`
       }
+      ${homeLink}
     </div>
   `;
 }

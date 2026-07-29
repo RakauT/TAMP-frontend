@@ -1,6 +1,22 @@
+//FR‑05: Rule‑based matching (compatibility, location, availability) 
+//utils.js implements evaluateMatch() with explicit checks for capacity, cargo type, location match (case‑insensitive), and time‑window overlap. It generates a score and a list of reasons.
+
 export function renderMatches(state) {
+  const homeLink = `
+    <div class="home-link">
+      <a href="#dashboard"><button>← Back to Home</button></a>
+      <button id="logoutBtn">Logout</button>
+    </div>
+  `;
+
   if (state.matches.length === 0) {
-    return `<div class="screen"><h1>Matches</h1><p class="empty-state">No matches yet — post a load and a truck to see suggestions here.</p></div>`;
+    return `
+      <div class="screen">
+        <h1>Matches</h1>
+        <p class="empty-state">No matches yet — post a load and a truck to see suggestions here.</p>
+        ${homeLink}
+      </div>
+    `;
   }
 
   const cards = state.matches.map((m) => {
@@ -22,7 +38,5 @@ export function renderMatches(state) {
     `;
   }).join("");
 
-  return `<div class="screen"><h1>Matches</h1>${cards}
-  </div>`;
-  
+  return `<div class="screen"><h1>Matches</h1>${cards}${homeLink}</div>`;
 }

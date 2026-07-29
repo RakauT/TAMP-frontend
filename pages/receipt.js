@@ -1,6 +1,15 @@
 export function renderReceipt(state, matchId) {
+  const homeLink = `
+    <div class="home-link">
+      <a href="#dashboard"><button>← Back to Home</button></a>
+      <button id="logoutBtn">Logout</button>
+    </div>
+  `;
+
   const receipt = state.receipts.find((r) => r.matchId === matchId);
-  if (!receipt) return `<div class="screen"><p>No receipt found for this match.</p></div>`;
+  if (!receipt) {
+    return `<div class="screen"><p>No receipt found for this match.</p>${homeLink}</div>`;
+  }
 
   return `
     <div class="screen">
@@ -11,9 +20,8 @@ export function renderReceipt(state, matchId) {
         <p><strong>Decision:</strong> ${receipt.decision}</p>
         <p><strong>Timestamp:</strong> ${new Date(receipt.timestamp).toLocaleString()}</p>
       </div>
-      <a href="#tracking/${matchId}"><button>Go to Tracking</button></a><div class="home-link">
-       <a href="#dashboard"><button>← Back to Home</button></a>
-     </div>
+      <a href="#tracking/${matchId}"><button>Go to Tracking</button></a>
+      ${homeLink}
     </div>
   `;
 }
